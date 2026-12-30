@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <title>Hello</title>
     <meta
-      name="claude:search"
+      name="hello"
       content="A New Year greeting page for Yuen. Tap to open a night sky with fireworks, heart-shaped bursts, short messages and a countdown to 2027. Tapping the sky launches more fireworks."
     />
     <meta
@@ -294,7 +294,7 @@
         calm ? 2600 : 900,
       );
       const notes = [
-        "Before the year ends, I just wanted to say I’m really glad I met you.",
+        "Before the year ends, just wanted to say thanks for the fun L4D2 games we had this month.",
         "I hope 2027 is kind to you, and that you get plenty of reasons to smile.",
         "And I hope we get to laugh together a lot more.",
         "Happy New Year, Yuen. From Ivan.",
@@ -304,13 +304,7 @@
         open = true;
         msg.style.opacity = 0;
         setTimeout(() => {
-          msg.textContent =
-            Date.now() >= new Date(2027, 0, 1)
-              ? notes[step].replace(
-                  "Before the year ends",
-                  "As the new year starts",
-                )
-              : notes[step];
+          msg.textContent=Date.now()>=new Date(2027,0,1)?notes[step].replace('Before the year ends','As the new year starts').replace('this month','last December'):notes[step];
           msg.style.opacity = 1;
           step++;
           btn.textContent = step === notes.length ? "Read it again" : "Next";
