@@ -304,7 +304,12 @@
         open = true;
         msg.style.opacity = 0;
         setTimeout(() => {
-          msg.textContent=Date.now()>=new Date(2027,0,1)?notes[step].replace('Before the year ends','As the new year starts').replace('this month','last December'):notes[step];
+          msg.textContent =
+            Date.now() >= new Date(2027, 0, 1)
+              ? notes[step]
+                  .replace("Before the year ends", "As the new year starts")
+                  .replace("this month", "last December")
+              : notes[step];
           msg.style.opacity = 1;
           step++;
           btn.textContent = step === notes.length ? "Read it again" : "Next";
@@ -318,6 +323,7 @@
         wake();
         launch(e.clientX, e.clientY);
       };
+      c.onpointerup = wake;
       const ny = new Date(2027, 0, 1);
       function tick() {
         let s = Math.floor((ny - Date.now()) / 1000);
@@ -331,5 +337,90 @@
       tick();
       setInterval(tick, 1000);
     </script>
+    <style>
+      main {
+        z-index: 1;
+      }
+      .deco {
+        position: fixed;
+        pointer-events: none;
+      }
+      .bouquet {
+        bottom: -12px;
+        width: min(30vw, 220px);
+      }
+      .petal {
+        top: -20px;
+        width: 12px;
+        height: 16px;
+        border-radius: 80% 0;
+        background: #f4e9ff;
+        opacity: 0.75;
+        animation: fall linear infinite;
+      }
+      .star {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #fff;
+        animation: twinkle 2.5s ease-in-out infinite;
+      }
+      @keyframes fall {
+        to {
+          transform: translate(60px, 110vh) rotate(360deg);
+        }
+      }
+      @keyframes twinkle {
+        50% {
+          opacity: 0.15;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .petal,
+        .star {
+          display: none;
+        }
+      }
+    </style>
+    <script>
+      function add(cls, css, html) {
+        const el = document.createElement("div");
+        el.className = "deco " + cls;
+        el.style.cssText = css;
+        el.innerHTML = html || "";
+        document.body.appendChild(el);
+      }
+      function rose(cx, cy, s) {
+        let p = "";
+        [
+          [6, 18, "#e6dcff", 0],
+          [5, 12, "#f4eeff", 36],
+          [3, 7, "#fff", 10],
+        ].forEach(([n, r, col, turn]) => {
+          for (let i = 0; i < n; i++)
+            p += `<circle cy="${-r * 0.7}" r="${r}" fill="${col}" stroke="#a996d6" transform="rotate(${turn + (i * 360) / n})"/>`;
+        });
+        return `<g transform="translate(${cx} ${cy}) scale(${s})">${p}<circle r="4" fill="#d9c8f5"/></g>`;
+      }
+      const leaf = (x, y, a) =>
+        `<ellipse cx="${x}" cy="${y}" rx="30" ry="12" fill="#5f8f7b" transform="rotate(${a} ${x} ${y})"/>`;
+      const bouquet = `<svg viewBox="0 0 200 200" width="100%">${leaf(95, 125, -35)}${leaf(40, 130, -100)}${leaf(140, 180, 5)}${rose(50, 160, 1.4)}${rose(112, 172, 1)}${rose(30, 100, 0.85)}</svg>`;
+      add("bouquet", "left:-10px", bouquet);
+      add("bouquet", "right:-10px;transform:scaleX(-1)", bouquet);
+      for (let i = 0; i < 18; i++)
+        add(
+          "petal",
+          `left:${Math.random() * 100}%;animation-duration:${7 + Math.random() * 8}s;animation-delay:-${Math.random() * 15}s`,
+        );
+      for (let i = 0; i < 40; i++)
+        add(
+          "star",
+          `left:${Math.random() * 100}%;top:${Math.random() * 70}%;animation-delay:-${Math.random() * 3}s`,
+        );
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>"
+    />
   </body>
 </html>
