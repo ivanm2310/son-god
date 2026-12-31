@@ -310,10 +310,9 @@
           msg.style.opacity = 1;
           step++;
           btn.textContent = step === notes.length ? "Read it again" : "Next";
-          if (step === notes.length) {
-            step = 0;
-            heart();
-          } else random();
+           if (step === 4) heart();
+            else random();
+            if (step === notes.length) step = 0;
         }, 400);
       };
       c.onpointerdown = (e) => {
