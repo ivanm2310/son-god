@@ -2,11 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Hello</title>
-    <meta
-      name="hello"
-      content="A New Year greeting page for Yuen. Tap to open a night sky with fireworks, heart-shaped bursts, short messages and a countdown to 2027. Tapping the sky launches more fireworks."
-    />
+    <title>Hi! 🎆</title>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -122,22 +118,6 @@
       <small id="count"></small>
     </main>
     <script>
-       let party = false;
-       const oldBoom = boom;
-       let lastSound = 0;
-       boom = function () {
-          if (Date.now() - lastSound < 300) return;
-          lastSound = Date.now();
-          oldBoom();
-       };
-        btn.addEventListener("click", () => setTimeout(() => {
-          if (msg.textContent.includes("tap anywhere")) party = true;
-       }, 500));
-        c.addEventListener("pointerdown", () => {
-          if (!party || rockets.length > 6 || sparks.length > 400) return;
-          [[.15, .2], [.85, .25], [.2, .7], [.8, .75]].forEach(([a, b], i) =>
-            setTimeout(() => launch(W * a, H * b), i * 120));
-      });
       const c = document.getElementById("c"),
         x = c.getContext("2d"),
         msg = document.getElementById("msg"),
@@ -314,6 +294,7 @@
         "I hope 2027 is kind to you, and that you get plenty of reasons to smile.",
         "And I hope we get more games and more laughs together.",
         "Happy New Year, Yuen. From Ivan.",
+        "Psst, tap anywhere on the sky, as many times as you want 🎆",
       ];
       btn.onclick = () => {
         wake();
@@ -356,6 +337,7 @@
     <style>
       main {
         z-index: 1;
+        padding-bottom: 80px;
       }
       .deco {
         position: fixed;
@@ -438,5 +420,31 @@
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>"
     />
+    <script>
+      let party = false;
+      const oldBoom = boom;
+      let lastSound = 0;
+      boom = function () {
+        if (Date.now() - lastSound < 300) return;
+        lastSound = Date.now();
+        oldBoom();
+      };
+      btn.addEventListener("click", () =>
+        setTimeout(() => {
+          if (msg.textContent.includes("tap anywhere")) party = true;
+        }, 500),
+      );
+      c.addEventListener("pointerdown", () => {
+        if (!party || rockets.length > 6 || sparks.length > 400) return;
+        [
+          [0.15, 0.2],
+          [0.85, 0.25],
+          [0.2, 0.7],
+          [0.8, 0.75],
+        ].forEach(([a, b], i) =>
+          setTimeout(() => launch(W * a, H * b), i * 120),
+        );
+      });
+    </script>
   </body>
 </html>
