@@ -122,6 +122,22 @@
       <small id="count"></small>
     </main>
     <script>
+       let party = false;
+       const oldBoom = boom;
+       let lastSound = 0;
+       boom = function () {
+          if (Date.now() - lastSound < 300) return;
+          lastSound = Date.now();
+          oldBoom();
+       };
+        btn.addEventListener("click", () => setTimeout(() => {
+          if (msg.textContent.includes("tap anywhere")) party = true;
+       }, 500));
+        c.addEventListener("pointerdown", () => {
+          if (!party || rockets.length > 6 || sparks.length > 400) return;
+          [[.15, .2], [.85, .25], [.2, .7], [.8, .75]].forEach(([a, b], i) =>
+            setTimeout(() => launch(W * a, H * b), i * 120));
+      });
       const c = document.getElementById("c"),
         x = c.getContext("2d"),
         msg = document.getElementById("msg"),
